@@ -42,5 +42,5 @@ tidy_ci(fit_coxph, neglog10p=TRUE)
 #> 3 as.factor(smoking_status)1    1.04   0.0120        3.26 1.13e- 3    1.02      1.06       2.95
 #> 4 as.factor(smoking_status)2    1.03   0.0149        2.16 3.08e- 2    1.00      1.06       1.51
 
-# ^^ automatically identified the input as from a coxph model and exponentiated estimate/CIs
+# ^^ automatically identified the model is CoxPH and therefore exponentiated estimate/CIs to give Hazard Ratios
 ```
