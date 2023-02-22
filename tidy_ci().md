@@ -1,10 +1,8 @@
-Function to run `broom::tidy()` and calculate CIs
+This function `tidy_ci()` runs `[broom](https://broom.tidymodels.org/)::tidy()` and returns the tidy estimates with CIs calculated as EST +/- 1.96*SE
 
-By default the (amazing) `broom` package uses the `confint()` function to calculate CIs. For GLMs this calculates confidence intervals via profile likelihood by default. When using large datasets this takes a long time and does not meaningfully alter the CIs compared to simply calculating using 1.96*SE
+Motivation: by default the (amazing) `[broom](https://broom.tidymodels.org/)` package uses the `confint()` function to calculate CIs. For GLMs this calculates confidence intervals via profile likelihood by default. When using large datasets this takes a long time and does not meaningfully alter the CIs compared to simply calculating using 1.96*SE
 
-This function `tidy_ci()` runs `broom::tidy()` and returns the tidy estimates with CIs calculated as EST +/- 1.96*SE
-
-Also does a few other nice/useful things to the output by default: hides the intercept by default, automatically detects logistic/CoxPH/CRR models and exponentiates the estimates and if p=0 returns the extreme p as a string. Other optional outputs include -log10 p-values.
+`tidy_ci()` also does a few other nice/useful things to the output by default: hides the intercept by default, automatically detects logistic/CoxPH/CRR models and exponentiates the estimates, and if p=0 returns the extreme p as a string. Other optional outputs include -log10 p-values.
 
 ### Options:
  - `ci` {default=TRUE} calculate CIs using 1.96*SE method
