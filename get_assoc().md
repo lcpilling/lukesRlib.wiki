@@ -58,3 +58,34 @@ res = do.call(rbind, lapply(y_vars, function(y) get_assoc(x="smoking_status", y=
 8 sbp_0_avg smoking_status_1  -0.0701    0.547     -0.128  0.898      -1.14      1.00    1719 lm   
 9 sbp_0_avg smoking_status_2  -2.49      0.841     -2.96   0.00308    -4.14     -0.842    513 lm   
 ```
+
+## Using with the `map()` function from the {purrr} package
+
+Not essential but makes it even easier.
+
+Where before we had:
+
+``` R
+y_vars = c("bmi","ldl","sbp_0_avg")
+res = do.call(rbind, lapply(y_vars, function(y) get_assoc(x="smoking_status", y=y, z="+age+sex", d=ukb, af=TRUE)))
+```
+
+We can instead use:
+
+``` R
+library(purrr)
+res = map(y_vars, \(y) get_assoc(x="smoking_status", y=y, z="+age+sex", d=ukb, af=TRUE)) |> list_rbind()
+```
+
+
+And even better, if you have multiple exposures and outcomes and want to test each combination:
+
+``` R
+x_vars = c("sbp_0_avg","bmi","gripmax")
+y_vars = c("chd","dementia","t2d")
+
+x_vars2 = map(x_vars, \(x) rep(x, length(y_vars))) |> list_c()
+y_vars2 = map(x_vars, \(x) c(y_vars)) |> list_c()
+
+res = map2(x_vars2, y_vars2, \(x, y) get_assoc(x=x, y=y, z="+age+sex", d=ukb, logistic=TRUE, note="All"), .progress = TRUE) |> list_rbind()
+```
