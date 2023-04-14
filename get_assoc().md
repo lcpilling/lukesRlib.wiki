@@ -61,7 +61,7 @@ res = do.call(rbind, lapply(y_vars, function(y) get_assoc(x="smoking_status", y=
 
 ## Using with the `map()` function from the {purrr} package
 
-Not essential but makes it even easier.
+Not essential, but syntax is cleaner and added bonus of a "progress bar" with ETA!
 
 Where before we had:
 
@@ -74,7 +74,7 @@ We can instead use:
 
 ``` R
 library(purrr)
-res = map(y_vars, \(y) get_assoc(x="smoking_status", y=y, z="+age+sex", d=ukb, af=TRUE)) |> list_rbind()
+res = map(y_vars, \(y) get_assoc(x="smoking_status", y=y, z="+age+sex", d=ukb, af=TRUE), .progress = TRUE) |> list_rbind()
 ```
 
 
