@@ -83,6 +83,7 @@ And even better, `map2()` let's you provide multiple exposures and outcomes. Onl
 ``` R
 x_vars = c("sbp_0_avg","bmi","gripmax")
 y_vars = c("chd","dementia","t2d")
+z_vars = "+ age + sex"
 
 # use purrr::map() to get the "long" list of comparisons
 x_vars2 = map(x_vars, \(x) rep(x, length(y_vars))) |> list_c()
@@ -90,8 +91,8 @@ y_vars2 = map(x_vars, \(x) c(y_vars)) |> list_c()
 #> [1] "sbp_0_avg" "sbp_0_avg" "sbp_0_avg" "bmi"       "bmi"       "bmi"       "gripmax"   "gripmax"   "gripmax"
 #> [1] "chd"      "dementia" "t2d"      "chd"      "dementia" "t2d"      "chd"      "dementia" "t2d"
 
-res = map2(x_vars2, y_vars2, \(x, y) get_assoc(x=x, y=y, z="+age+sex", d=ukb, logistic=TRUE, note="All"), .progress = TRUE) |> list_rbind()
+res = map2(x_vars2, y_vars2, \(x, y) get_assoc(x=x, y=y, z=z_vars, d=ukb, logistic=TRUE), .progress = TRUE) |> list_rbind()
 
 # use my wrapper functions to make this easy:
-res = map2(xv(x_vars,y_vars), yv(x_vars,y_vars), \(x, y) get_assoc(x=x, y=y, z="+age+sex", d=ukb, logistic=TRUE, note="All"), .progress = TRUE) |> list_rbind()
+res = map2(xv(x_vars,y_vars), yv(x_vars,y_vars), \(x, y) get_assoc(x=x, y=y, z=z_vars, d=ukb, logistic=TRUE), .progress = TRUE) |> list_rbind()
 ```
