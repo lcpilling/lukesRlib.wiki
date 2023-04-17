@@ -78,14 +78,20 @@ res = map(y_vars, \(y) get_assoc(x="smoking_status", y=y, z="+age+sex", d=ukb, a
 ```
 
 
-And even better, if you have multiple exposures and outcomes and want to test each combination:
+And even better, `map2()` let's you provide multiple exposures and outcomes. Only "catch" is you have to be explicit about each combination to test. I below show how this is done, and how to use my wrapper functions to make it easy.
 
 ``` R
 x_vars = c("sbp_0_avg","bmi","gripmax")
 y_vars = c("chd","dementia","t2d")
 
+# use purrr::map() to get the "long" list of comparisons
 x_vars2 = map(x_vars, \(x) rep(x, length(y_vars))) |> list_c()
 y_vars2 = map(x_vars, \(x) c(y_vars)) |> list_c()
+#> [1] "sbp_0_avg" "sbp_0_avg" "sbp_0_avg" "bmi"       "bmi"       "bmi"       "gripmax"   "gripmax"   "gripmax"
+#> [1] "chd"      "dementia" "t2d"      "chd"      "dementia" "t2d"      "chd"      "dementia" "t2d"
 
 res = map2(x_vars2, y_vars2, \(x, y) get_assoc(x=x, y=y, z="+age+sex", d=ukb, logistic=TRUE, note="All"), .progress = TRUE) |> list_rbind()
+
+# use my wrapper functions to make this easy:
+res = map2(xv(x_vars,y_vars), yv(x_vars,y_vars), \(x, y) get_assoc(x=x, y=y, z="+age+sex", d=ukb, logistic=TRUE, note="All"), .progress = TRUE) |> list_rbind()
 ```
