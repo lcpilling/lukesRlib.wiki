@@ -44,16 +44,15 @@ A vector of exposure or outcomes can be used to perform a "PheWAS".
 #### Multiple exposures (e.g., proteins) and single outcome in CoxPH PheWAS
 
 ```R
-x_vars = c("ahsp","arg1","adgrg1","acan","btn3a2")
+x_vars = c("protein1", "protein2", "protein3","protein4")
 get_assoc(x=x_vars, y="Surv(dementia_time,dementia)", z="+age+sex", d=ukb, model="coxph")
-# A tibble: 5 × 12
+# A tibble: 4 × 12
 #>   outcome  exposure estimate std.error statistic     p.value conf.low conf.high     n n_cases model
 #>   <chr>    <chr>       <dbl>     <dbl>     <dbl>       <dbl>    <dbl>     <dbl> <int>   <dbl> <chr>
-#> 1 dementia ahsp        1.03     0.0296    1.08   0.280          0.974      1.09 51413    1328 coxph
-#> 2 dementia arg1        1.05     0.0478    1.10   0.272          0.960      1.16 51173    1327 coxph
-#> 3 dementia adgrg1      1.15     0.0261    5.22   0.000000181    1.09       1.21 51246    1321 coxph
-#> 4 dementia acan        0.996    0.0878   -0.0434 0.965          0.839      1.18 50991    1309 coxph
-#> 5 dementia btn3a2      1.20     0.0627    2.96   0.00310        1.06       1.36 51407    1322 coxph
+#> 1 dementia protein1    1.03     0.0296    1.08   0.280          0.974      1.09 51413    1328 coxph
+#> 2 dementia protein2    1.05     0.0478    1.10   0.272          0.960      1.16 51173    1327 coxph
+#> 3 dementia protein3    1.15     0.0261    5.22   0.000000181    1.09       1.21 51246    1321 coxph
+#> 4 dementia protein4    0.996    0.0878   -0.0434 0.965          0.839      1.18 50991    1309 coxph
 ```
 
 In the above example, the `estimate` is the Hazard Ratio from the CoxPH model. The `n` and `n_cases` are directly from the model object and reflect those included in the model after excluding missing participants.
