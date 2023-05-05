@@ -1,6 +1,6 @@
 ## Get modified tidy model output - good for PheWASing
 
-To easily get tidy model output for a categorical or continuous exposure, including sample size (and cases ig logistic), outcome, and model info. Idea is to make quick loops easy. For all exposures, it gets the N. For categorical exposures, the N is split by group, and a row is included for the reference category
+To easily get tidy model output for a categorical or continuous exposure, including sample size, outcome, and model info. Idea is to make quick loops easy. For all exposures, it gets the N. For categorical exposures, the N is split by group, and a row is included for the reference category
 
 Returns a tibble - summary statistics from a model 
 
