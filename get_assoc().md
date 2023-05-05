@@ -45,7 +45,7 @@ A vector of exposure or outcomes can be used to perform a "PheWAS".
 
 ```R
 x_vars = c("ahsp","arg1","adgrg1","acan","btn3a2")
-get_assoc(x=x_vars, y="Surv(dementia_time,dementia_bin)", z="+age+sex", d=ukb, model="coxph")
+get_assoc(x=x_vars, y="Surv(dementia_time,dementia)", z="+age+sex", d=ukb, model="coxph")
 # A tibble: 5 × 12
 #>   outcome  exposure estimate std.error statistic     p.value conf.low conf.high     n n_cases model
 #>   <chr>    <chr>       <dbl>     <dbl>     <dbl>       <dbl>    <dbl>     <dbl> <int>   <dbl> <chr>
