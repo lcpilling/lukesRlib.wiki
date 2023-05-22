@@ -19,7 +19,7 @@ Returns a tibble - summary statistics from a model
  - `inv_norm_y` Logical. Default is FALSE. Apply inv_norm() function to outcome?
  - `subset_d` Logical. Default is TRUE. Subset `d` before passing to analysis (much quicker when multiple exposures/outcomes used)
  - `progress` Logical. Default is TRUE. Show progress bar from {purrr} `map()` function (useful when multiple exposures/outcomes provided)
- - `extreme_ps` Logical. Default is TRUE. If p==0 then return "extreme p-values" as strings.
+ - `extreme_ps` Logical. Default is FALSE. If p==0 then return "extreme p-values" as strings.
  - `...` Other `tidy_ci()` options
 
 ### Examples
