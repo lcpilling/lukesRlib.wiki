@@ -13,6 +13,7 @@ Returns a tibble - summary statistics from a model
  - `model` A string. Default is "lm". The type of model to perform. Can also be "logistic" or "coxph"
  - `af` Logical. Default is FALSE. Should `x` be treated included in formula as `as.factor(x)` i.e., categorical
  - `note` A string. If you want to include a note like "All", "Males", "C282Y homozygotes" to describe the model or sample.
+ - `get_fit` Logical. Default is FALSE. Get model fit? (for each model: lm=R2, logistic=McFadden's pseudo-R2, coxph=Harrell's c-statistic)
  - `scale_x` Logical. Default is FALSE. Apply scale() function to exposure?
  - `scale_y` Logical. Default is FALSE. Apply scale() function to outcome?
  - `inv_norm_x` Logical. Default is FALSE. Apply inv_norm() function to exposure?
